@@ -10,7 +10,10 @@ for (const m of html.matchAll(/srcset=["']([^"']+)/gi)) {
 // url() do CSS, relativo à raiz do site
 for (const m of readFileSync('style.css', 'utf8').matchAll(/url\(["']?([^"')]+)/gi)) refs.push(m[1]);
 // Imagens e links relativos do README: ![](caminho) e [](caminho), sem a âncora.
-for (const m of readFileSync('readme.md', 'utf8').matchAll(/\]\(([^)#\s]+)/g)) refs.push(m[1]);
+const readme = readFileSync('readme.md', 'utf8');
+for (const m of readme.matchAll(/\]\(([^)#\s]+)/g)) refs.push(m[1]);
+// As tabelas de telas usam <img src="...">: também conferidas (#50).
+for (const m of readme.matchAll(/<img[^>]*\ssrc=["']([^"'#?]+)/gi)) refs.push(m[1]);
 const locais = refs.filter((r) => !/^([a-z]+:|\/\/)/i.test(r));
 const faltando = locais.filter((r) => !existsSync(decodeURIComponent(r).replace(/^\.?\//, '')));
 if (faltando.length) {

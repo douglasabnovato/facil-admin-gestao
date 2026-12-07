@@ -21,6 +21,12 @@ Capturas do site publicado em 23/11/2026, em 360 px (celular) e 1440 px (computa
 | **Início** | <img src=".github/capturas/inicio-celular.png" width="180" alt="Início no celular: o título, o texto de apresentação e os dois botões de entrada"> | <img src=".github/capturas/inicio-computador.png" width="480" alt="Início no computador: o menu, o título, os botões e o carrossel de imagens"> |
 | **Diagnóstico** | <img src=".github/capturas/contato-celular.png" width="180" alt="Formulário de diagnóstico no celular: o título Pronto para elevar o nível do seu condomínio e os campos nome, e-mail e telefone"> | <img src=".github/capturas/contato-computador.png" width="480" alt="Formulário de diagnóstico no computador: os campos nome, e-mail, telefone e condomínio, e o aviso da LGPD"> |
 
+Capturas do site publicado em 07/12/2026: o topo a 1280 px, o menu aberto a 375 px e o formulário enviado vazio a 375 px, com o erro de cada campo. O formulário está vazio, sem nenhum dado.
+
+| Topo (1280 px) | Menu aberto (375 px) | Erros por campo (375 px) |
+|---|---|---|
+| <img src="docs/imagens/topo-1280.jpg" width="480" alt="Topo no computador: o menu com 4 links e o botão Contratar Gestão, o título O Futuro da Gestão Condominial com Rigor de Engenharia, os botões Solicitar Diagnóstico Gratuito e Conhecer Ecossistema, e o carrossel com a foto da logística de encomendas"> | <img src="docs/imagens/menu-375.jpg" width="180" alt="Menu aberto no celular: os links Ecossistema e Soluções, Síndico Profissional, Depoimentos e Como Contratar, e o botão Contratar Gestão"> | <img src="docs/imagens/erros-375.jpg" width="180" alt="Formulário enviado vazio no celular: os 4 campos com borda vermelha e as mensagens Informe seu nome completo, Informe um e-mail válido, Informe o telefone com DDD e Conte em poucas palavras o número de unidades e o principal desafio"> |
+
 > **Estado em 16/11/2026:** Página estática no GitHub Pages, Vitrine (N2), 10 de 12 critérios atendidos. O envio usa o Formspree, simulado nos testes; o envio real não foi testado (#22). Veja [Estado e próximos passos](#estado-e-próximos-passos-ciclo-de-16112026) e [docs/MVP.md](docs/MVP.md).
 
 ## Descrição e Objetivo do Projeto
