@@ -10,12 +10,29 @@ for (const m of html.matchAll(/srcset=["']([^"']+)/gi)) {
 // url() do CSS, relativo à raiz do site
 for (const m of readFileSync('style.css', 'utf8').matchAll(/url\(["']?([^"')]+)/gi)) refs.push(m[1]);
 // Imagens e links relativos do README: ![](caminho) e [](caminho), sem a âncora.
-const readme = readFileSync('readme.md', 'utf8');
+// Blocos de código (```) e comentários HTML não são links de verdade: saem antes da busca (R19 do #59).
+const readme = readFileSync('readme.md', 'utf8')
+  .replace(/```[\s\S]*?```/g, '')
+  .replace(/<!--[\s\S]*?-->/g, '');
 for (const m of readme.matchAll(/\]\(([^)#\s]+)/g)) refs.push(m[1]);
 // As tabelas de telas usam <img src="...">: também conferidas (#50).
-for (const m of readme.matchAll(/<img[^>]*\ssrc=["']([^"'#?]+)/gi)) refs.push(m[1]);
+// Com aspas simples, duplas ou sem aspas (src=foto.jpg).
+for (const m of readme.matchAll(/<img[^>]*\ssrc=(?:"([^"#?]+)|'([^'#?]+)|([^\s>"'#?]+))/gi)) {
+  refs.push(m[1] ?? m[2] ?? m[3]);
+}
 const locais = refs.filter((r) => !/^([a-z]+:|\/\/)/i.test(r));
-const faltando = locais.filter((r) => !existsSync(decodeURIComponent(r).replace(/^\.?\//, '')));
+// Um % malformado vira referência quebrada, com o nome, em vez de parar com a pilha do URIError.
+const decodificar = (r) => {
+  try {
+    return decodeURIComponent(r);
+  } catch {
+    return null;
+  }
+};
+const faltando = locais.filter((r) => {
+  const caminho = decodificar(r);
+  return caminho === null || !existsSync(caminho.replace(/^\.?\//, ''));
+});
 if (faltando.length) {
   console.error('Referências quebradas:', faltando);
   process.exit(1);
