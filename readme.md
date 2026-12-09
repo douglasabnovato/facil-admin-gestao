@@ -112,7 +112,7 @@ Com o responsável:
 
 Com o agente:
 
-- Mostrar no README o menu aberto e o formulário com os erros por campo ([#50](https://github.com/douglasabnovato/facil-admin-gestao/issues/50)).
+- O menu aberto e o formulário com os erros por campo no README ([#50](https://github.com/douglasabnovato/facil-admin-gestao/issues/50)): feito na sprint `developer/sprint-2026-12-10` (PR #59, 07/12/2026); a issue fecha quando a sprint entrar na `main`.
 - Página de privacidade, à espera do prazo de guarda e do canal de contato, que são do responsável ([#26](https://github.com/douglasabnovato/facil-admin-gestao/issues/26)).
 
 O sistema de gestão (dashboard, API) fica na `facil-admin-plataforma`.
