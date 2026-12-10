@@ -21,7 +21,13 @@ Capturas do site publicado em 23/11/2026, em 360 px (celular) e 1440 px (computa
 | **Início** | <img src=".github/capturas/inicio-celular.png" width="180" alt="Início no celular: o título, o texto de apresentação e os dois botões de entrada"> | <img src=".github/capturas/inicio-computador.png" width="480" alt="Início no computador: o menu, o título, os botões e o carrossel de imagens"> |
 | **Diagnóstico** | <img src=".github/capturas/contato-celular.png" width="180" alt="Formulário de diagnóstico no celular: o título Pronto para elevar o nível do seu condomínio e os campos nome, e-mail e telefone"> | <img src=".github/capturas/contato-computador.png" width="480" alt="Formulário de diagnóstico no computador: os campos nome, e-mail, telefone e condomínio, e o aviso da LGPD"> |
 
-> **Estado em 16/11/2026:** Página estática no GitHub Pages, Vitrine (N2), 10 de 12 critérios atendidos. O envio usa o Formspree, simulado nos testes; o envio real não foi testado (#22). Veja [Estado e próximos passos](#estado-e-próximos-passos-ciclo-de-16112026) e [docs/MVP.md](docs/MVP.md).
+Capturas do site publicado em 07/12/2026: o topo a 1280 px, o menu aberto a 375 px e o formulário enviado vazio a 375 px, com o erro de cada campo. O formulário está vazio, sem nenhum dado.
+
+| Topo (1280 px) | Menu aberto (375 px) | Erros por campo (375 px) |
+|---|---|---|
+| <img src="docs/imagens/topo-1280.jpg" width="480" alt="Topo no computador: o menu com 4 links e o botão Contratar Gestão, o título O Futuro da Gestão Condominial com Rigor de Engenharia, os botões Solicitar Diagnóstico Gratuito e Conhecer Ecossistema, e o carrossel com a foto da logística de encomendas"> | <img src="docs/imagens/menu-375.jpg" width="180" alt="Menu aberto no celular: os links Ecossistema e Soluções, Síndico Profissional, Depoimentos e Como Contratar, e o botão Contratar Gestão"> | <img src="docs/imagens/erros-375.jpg" width="180" alt="Formulário enviado vazio no celular: os 4 campos com borda vermelha e as mensagens Informe seu nome completo, Informe um e-mail válido, Informe o telefone com DDD e Conte em poucas palavras o número de unidades e o principal desafio"> |
+
+> **Estado em 07/12/2026** (`main` de 25/11/2026, PR #57): página estática no GitHub Pages, Vitrine (N2), 10 de 12 critérios atendidos. O envio usa o Formspree, simulado nos testes; o envio real não foi testado (#22). Veja [Estado e próximos passos](#estado-e-próximos-passos-main-de-25112026) e [docs/MVP.md](docs/MVP.md).
 
 ## Descrição e Objetivo do Projeto
 
@@ -69,20 +75,24 @@ As telas atuais do formulário estão em [Telas](#telas). Os estados do envio (e
 
 ---
 
-## Estado e próximos passos (ciclo de 16/11/2026)
+## Estado e próximos passos (`main` de 25/11/2026)
 
-Página publicada (HTTP 200 em 16/11/2026): https://douglasabnovato.github.io/facil-admin-gestao/
+Página publicada (HTTP 200 em 07/12/2026): https://douglasabnovato.github.io/facil-admin-gestao/
 
-**Estado em 16/11/2026:** Vitrine (N2), 10 de 12 critérios atendidos; **Finalizado: sim**. Os dois parciais dependem do responsável: a conta do GoatCounter (#21) e o prazo de guarda e o contato da página de privacidade (#26), que seguram o critério 9. Os alertas do Dependabot foram ligados em 16/11/2026 e mostram 0 abertos (12h07), com `npm audit --omit=dev` sem vulnerabilidades. A `main` exige os jobs `fluxo` e `links` verdes. Detalhes em [docs/MVP.md](docs/MVP.md).
+**Estado em 07/12/2026:** Vitrine (N2), 10 de 12 critérios atendidos; **Finalizado: sim**. A `main` está no merge do PR #57 (`5204e00`, 25/11/2026), com o CI (`fluxo` e `links`) e o Pages verdes. Os dois parciais dependem do responsável: a conta do GoatCounter (#21) e o prazo de guarda e o contato da página de privacidade (#26), que seguram o critério 9. Os alertas do Dependabot estão ligados e mostram 0 abertos em 07/12/2026, com `npm audit --omit=dev` sem vulnerabilidades no CI. A `main` exige os jobs `fluxo` e `links` verdes. Detalhes em [docs/MVP.md](docs/MVP.md).
 
 ### O que foi feito
 
+- Sprint de 26/11/2026, na `main` pelo PR [#57](https://github.com/douglasabnovato/facil-admin-gestao/pull/57) (25/11/2026):
+  - link do site no topo do README, "Experimente em 30 segundos" e telas em 360 e 1440 px ([#53](https://github.com/douglasabnovato/facil-admin-gestao/issues/53), PR #54);
+  - a página inteira a 320 px, sem rolagem lateral e com axe; o topo passou a caber em 320 px ([#51](https://github.com/douglasabnovato/facil-admin-gestao/issues/51), PR #56).
+- Ciclo de 18/11/2026, na `main` pelo PR [#48](https://github.com/douglasabnovato/facil-admin-gestao/pull/48) (19/11/2026): LCP medido no ar, mediana 1,51 s ([#38](https://github.com/douglasabnovato/facil-admin-gestao/issues/38)); testes também contra `_site` ([#39](https://github.com/douglasabnovato/facil-admin-gestao/issues/39)); Playwright 1.65.1 ([#40](https://github.com/douglasabnovato/facil-admin-gestao/issues/40)).
 - Ciclo de 16/11/2026 (PR feature → sprint [#41](https://github.com/douglasabnovato/facil-admin-gestao/pull/41)):
   - formulário de contato que cabe no celular: em 375 px ele ia até 445 px, escondido pelo `overflow-x` da página; agora há teste em 320 e 375 px;
   - axe no Playwright e no CI ([#24](https://github.com/douglasabnovato/facil-admin-gestao/issues/24)), reprovando também o contraste que o axe não consegue medir; isso achou o botão secundário do topo com 3,32:1, já corrigido;
   - fundos sólidos no topo e no cabeçalho, e setas do carrossel em SVG;
   - falha no envio sem citar o WhatsApp, que ainda não existe, com testes sem rede e de espera;
-  - Pages por Actions pronto e desligado, publicando só os arquivos da página (cerca de 1,4 MB), à espera do responsável ([#37](https://github.com/douglasabnovato/facil-admin-gestao/issues/37));
+  - Pages por Actions, publicando só os arquivos da página (cerca de 1,4 MB) ([#37](https://github.com/douglasabnovato/facil-admin-gestao/issues/37)); o responsável trocou a fonte do Pages depois;
   - `verificar-links` também no README.
 - Ciclo de 10/11/2026 (PR [#35](https://github.com/douglasabnovato/facil-admin-gestao/pull/35)): medição com GoatCounter pronta no código e depoimentos e "98%" marcados como ilustrativos.
 - Ciclo de 03/11/2026 (PR [#29](https://github.com/douglasabnovato/facil-admin-gestao/pull/29)): foco visível com contraste de 3:1 ([#27](https://github.com/douglasabnovato/facil-admin-gestao/issues/27)), fonte local e `srcset` ([#28](https://github.com/douglasabnovato/facil-admin-gestao/issues/28)), seção "Como contratar" e CI nos PRs da `developer/**`.
@@ -92,8 +102,9 @@ Página publicada (HTTP 200 em 16/11/2026): https://douglasabnovato.github.io/fa
 Com o responsável:
 
 - Criar a conta do GoatCounter com o código `douglasabnovato` ([#21](https://github.com/douglasabnovato/facil-admin-gestao/issues/21)).
-- Fechar a issue dos alertas do Dependabot, já ligados e sem alerta aberto em 16/11/2026 ([#36](https://github.com/douglasabnovato/facil-admin-gestao/issues/36)).
-- Fechar a issue do Pages pelo Actions, que já publica só o `_site` desde 16/11/2026 ([#37](https://github.com/douglasabnovato/facil-admin-gestao/issues/37)).
+- Fechar a issue dos alertas do Dependabot, já ligados e sem alerta aberto em 07/12/2026 ([#36](https://github.com/douglasabnovato/facil-admin-gestao/issues/36)).
+- Fechar a issue do Pages pelo Actions: a fonte do Pages já é o workflow (`gh api repos/douglasabnovato/facil-admin-gestao/pages` → `build_type: workflow`, 07/12/2026), e o workflow `Pages` publicou a `main` de 25/11 (run 45675343322) ([#37](https://github.com/douglasabnovato/facil-admin-gestao/issues/37)).
+- Lançar a v0.1.0 ([#55](https://github.com/douglasabnovato/facil-admin-gestao/issues/55)).
 - Confirmar depoimentos e o "98%" ([#19](https://github.com/douglasabnovato/facil-admin-gestao/issues/19)).
 - Enviar um pedido real e testar com alguém de fora ([#22](https://github.com/douglasabnovato/facil-admin-gestao/issues/22)).
 - Informar os links das redes ([#23](https://github.com/douglasabnovato/facil-admin-gestao/issues/23)).
@@ -101,8 +112,8 @@ Com o responsável:
 
 Com o agente:
 
-- Levar à `main` o ciclo de 18/11/2026 (PR [#47](https://github.com/douglasabnovato/facil-admin-gestao/pull/47)): LCP medido no ar, mediana 1,51 s ([#38](https://github.com/douglasabnovato/facil-admin-gestao/issues/38)); testes também contra `_site` ([#39](https://github.com/douglasabnovato/facil-admin-gestao/issues/39)); Playwright 1.65.1 ([#40](https://github.com/douglasabnovato/facil-admin-gestao/issues/40)).
-- Página de privacidade, à espera do canal de contato ([#26](https://github.com/douglasabnovato/facil-admin-gestao/issues/26)).
+- O menu aberto e o formulário com os erros por campo no README ([#50](https://github.com/douglasabnovato/facil-admin-gestao/issues/50)): feito na sprint `developer/sprint-2026-12-10` (PR #59, 07/12/2026); a issue fecha quando a sprint entrar na `main`.
+- Página de privacidade, à espera do prazo de guarda e do canal de contato, que são do responsável ([#26](https://github.com/douglasabnovato/facil-admin-gestao/issues/26)).
 
 O sistema de gestão (dashboard, API) fica na `facil-admin-plataforma`.
 
@@ -190,13 +201,13 @@ O **FacilAdmin** é um ecossistema de gestão inteligente de condomínios que un
 
 ## ▶️ Como executar e publicar
 
-Site estático, sem build. Abra o `index.html` com uma extensão como Live Server. Em produção fica no **GitHub Pages** (*Settings → Pages → branch main, pasta raiz*); passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md). O formulário usa o Formspree; troque o endereço em `action` do `<form>` se mudar a conta.
+Site estático, sem build. Abra o `index.html` com uma extensão como Live Server. Em produção fica no **GitHub Pages**, publicado pelo workflow `Pages` depois do CI verde na `main` (*Settings → Pages → Source: GitHub Actions*); passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md). O formulário usa o Formspree; troque o endereço em `action` do `<form>` se mudar a conta.
 
 ## 🌐 Em produção
 
 O link do site está no topo deste README.
 
-- GitHub Pages publicando a branch `main` (pasta raiz), sem build; `.nojekyll` desliga o Jekyll. O workflow `pages.yml`, que publica só os arquivos da página, está pronto e desligado até o responsável trocar a fonte do Pages (#37).
+- GitHub Pages publicado pelo workflow `pages.yml`, só com os arquivos da página (`node scripts/montar-site.mjs` monta o `_site`), depois do CI verde na `main`. Conferido em 07/12/2026: `build_type: workflow` e o run 45675343322 (25/11/2026) verde (#37).
 - O formulário envia pelo Formspree.
 - Passo a passo completo: [docs/DEPLOY.md](docs/DEPLOY.md).
 
