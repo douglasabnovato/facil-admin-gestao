@@ -7,7 +7,7 @@ const SAIDA = '_site';
 rmSync(SAIDA, { recursive: true, force: true });
 mkdirSync(join(SAIDA, 'profile'), { recursive: true });
 
-for (const item of ['index.html', 'style.css', 'script.js', '.nojekyll', 'fonts', 'public']) {
+for (const item of ['index.html', 'privacidade.html', 'style.css', 'script.js', '.nojekyll', 'fonts', 'public']) {
   cpSync(item, join(SAIDA, item), { recursive: true });
 }
 // Em profile/ ficam também os PNG originais, que a página não usa (#25): só os WebP vão.
@@ -23,6 +23,8 @@ citar('index.html', [...html.matchAll(/(?:href|src)=["']([^"'#?]+)/gi)].map((m) 
 for (const m of html.matchAll(/srcset=["']([^"']+)/gi)) {
   citar('index.html', m[1].split(',').map((parte) => parte.trim().split(/\s+/)[0]));
 }
+const privacidade = readFileSync(join(SAIDA, 'privacidade.html'), 'utf8');
+citar('privacidade.html', [...privacidade.matchAll(/(?:href|src)=["']([^"'#?]+)/gi)].map((m) => m[1]));
 const css = readFileSync(join(SAIDA, 'style.css'), 'utf8');
 citar('style.css', [...css.matchAll(/url\(["']?([^"')]+)/gi)].map((m) => m[1]));
 const manifesto = JSON.parse(readFileSync(join(SAIDA, 'public', 'site.webmanifest'), 'utf8'));
