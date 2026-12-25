@@ -38,7 +38,12 @@ test('a página cita todos os dados que o formulário pede', async ({ page }) =>
   const dados = page.locator('#dados + p');
   for (const dado of ['Nome completo', 'e-mail', 'telefone', 'condomínio']) await expect(dados).toContainText(dado);
   await expect(page.locator('#destinatario + p')).toContainText('Formspree');
+  // O script.js carrega o contador em toda visita: enquanto carregar, a página tem de dizer.
+  await expect(page.locator('#destinatario ~ p').nth(1)).toContainText(/GoatCounter.*IP/s);
+  await expect(page.locator('#medicao + p')).toContainText('carrega o contador');
   await expect(page.locator('#guarda + p')).toContainText('prazo de guarda');
+  // O prazo é decisão do responsável (#26): nenhum número entra aqui sem ela.
+  await expect(page.locator('#guarda + p')).not.toContainText(/\d+\s*(dias?|m[eê]s|meses|anos?)/i);
   await expect(page.locator('#direitos + p')).toContainText('exclusão');
 });
 
