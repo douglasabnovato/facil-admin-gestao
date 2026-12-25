@@ -2,14 +2,30 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // Página de privacidade ligada ao formulário (#26).
-test('o aviso do formulário leva à página de privacidade, e ela volta ao site', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('.form-privacy a').click();
-  await expect(page).toHaveURL(/\/privacidade\.html$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacidade no pedido de diagnóstico');
-  await page.locator('.privacidade-voltar').click();
-  await expect(page.locator('#contact-form')).toBeAttached();
-});
+for (const largura of [1280, 375]) {
+  test(`em ${largura} px, quem lê a página volta ao formulário com o texto que digitou`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await page.goto('/');
+    await page.locator('#name').fill('Ana Souza');
+    await page.locator('.form-privacy a').click();
+    await expect(page).toHaveURL(/\/privacidade\.html$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacidade no pedido de diagnóstico');
+    // No começo e no fim da página, que é longa no celular (R19 da UX).
+    const voltar = page.getByRole('link', { name: 'Voltar para o formulário' });
+    await expect(voltar).toHaveCount(2);
+    await voltar.last().click();
+    await expect(page.locator('#name')).toHaveValue('Ana Souza');
+    await expect(page.locator('#contact-form')).toBeInViewport();
+  });
+
+  test(`em ${largura} px, quem abriu a página direto chega ao formulário pelo link`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await page.goto('/privacidade.html');
+    await page.locator('.privacidade-voltar').first().click();
+    await expect(page).toHaveURL(/\/index\.html#contato$/);
+    await expect(page.locator('#contact-form')).toBeInViewport();
+  });
+}
 
 test('a página cita todos os dados que o formulário pede', async ({ page }) => {
   await page.goto('/');
