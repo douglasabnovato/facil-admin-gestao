@@ -1074,6 +1074,10 @@ form[hidden] {
   text-align: left;
 }
 
+.privacidade-texto p + p {
+  margin-top: 0.75rem;
+}
+
 .privacidade-texto a,
 .form-privacy a {
   color: var(--primary-hover);
