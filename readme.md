@@ -14,14 +14,14 @@ Landing page de um síndico profissional: apresenta os serviços de gestão de c
 
 ## Telas
 
-Capturas do site publicado em 23/11/2026, em 360 px (celular) e 1440 px (computador). O formulário aparece vazio; os depoimentos e os números da página são ilustrativos, como o próprio site avisa.
+Capturas de 26/12/2026, da versão deste README rodando no computador, em 375 px (celular) e 1440 px (computador). O formulário aparece vazio; os depoimentos e os números da página são ilustrativos, como o próprio site avisa.
 
-| | Celular (360 px) | Computador (1440 px) |
+| | Celular (375 px) | Computador (1440 px) |
 |---|---|---|
 | **Início** | <img src=".github/capturas/inicio-celular.png" width="180" alt="Início no celular: o título, o texto de apresentação e os dois botões de entrada"> | <img src=".github/capturas/inicio-computador.png" width="480" alt="Início no computador: o menu, o título, os botões e o carrossel de imagens"> |
 | **Diagnóstico** | <img src=".github/capturas/contato-celular.png" width="180" alt="Formulário de diagnóstico no celular: o título Pronto para elevar o nível do seu condomínio e os campos nome, e-mail e telefone"> | <img src=".github/capturas/contato-computador.png" width="480" alt="Formulário de diagnóstico no computador: os campos nome, e-mail, telefone e condomínio, e o aviso da LGPD"> |
 
-Capturas do site publicado em 07/12/2026: o topo a 1280 px, o menu aberto a 375 px e o formulário enviado vazio a 375 px, com o erro de cada campo. O formulário está vazio, sem nenhum dado.
+Capturas de 26/12/2026, da versão deste README rodando no computador: o topo a 1280 px, o menu aberto a 375 px e o formulário enviado vazio a 375 px, com o erro de cada campo. O formulário está vazio, sem nenhum dado.
 
 | Topo (1280 px) | Menu aberto (375 px) | Erros por campo (375 px) |
 |---|---|---|
