@@ -269,6 +269,11 @@ header .container {
   overflow: hidden;
 }
 
+.hero-dashboard h1 {
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+
 .hero-dashboard h1,
 .hero-dashboard p,
 .hero-dashboard .hero-trust {
@@ -539,6 +544,7 @@ section:nth-of-type(even) {
   border-radius: 8px;
 }
 
+/* A foto larga é a que tem arquivo grande (900 px); a da bomba tem 383 px e fica num quadro pequeno */
 .visual-item:nth-child(4) {
   grid-column: span 2;
 }
@@ -741,12 +747,10 @@ footer {
     justify-content: center;
   }
 
+  /* dense: a 5ª foto sobe para o lado da 3ª, e a larga fecha a grade */
   .visual-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .visual-item:nth-child(3) {
-    grid-column: span 2;
+    grid-auto-flow: dense;
   }
 }
 

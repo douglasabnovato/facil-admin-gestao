@@ -24,3 +24,29 @@ for (const largura of [1280, 375]) {
     expect(falhas).toEqual([]);
   });
 }
+
+// O descritor do srcset não prova o tamanho: a foto da bomba tem 383 px no arquivo. Aqui a largura vem do próprio arquivo.
+for (const largura of [1280, 768, 375]) {
+  test(`em ${largura} px nenhuma foto da grade é esticada, e o título tem respiro`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await page.goto('/');
+    const esticadas = await page.evaluate(async () => {
+      const fora = [];
+      for (const img of document.querySelectorAll('.visual-item img')) {
+        img.loading = 'eager';
+        await img.decode();
+        const arquivo = new Image();
+        arquivo.src = img.currentSrc;
+        await arquivo.decode();
+        if (img.getBoundingClientRect().width > arquivo.naturalWidth) fora.push(img.currentSrc);
+      }
+      return fora;
+    });
+    expect(esticadas).toEqual([]);
+    const respiro = await page.evaluate(() => {
+      const h1 = document.querySelector('h1');
+      return h1.nextElementSibling.getBoundingClientRect().top - h1.getBoundingClientRect().bottom;
+    });
+    expect(respiro).toBeGreaterThanOrEqual(16);
+  });
+}
