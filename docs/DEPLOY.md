@@ -12,7 +12,7 @@ Como a landing page vai ao ar, em hospedagem gratuita. Revisto em 16/11/2026.
 | Proteção | A `main` só recebe PR com os jobs `fluxo` e `links` verdes (ruleset lido em 16/11/2026) |
 | Versão no ar | `index.html`, `style.css` e `script.js` com o mesmo md5 da `main` (`893d082`) em 16/11/2026 |
 | Formulário | Formspree, `https://formspree.io/f/xwpqnzoa`, por `fetch` |
-| Medição | GoatCounter com o código `douglasabnovato`, só no endereço publicado; a conta ainda não existe (#21) |
+| Medição | GoatCounter com o código `douglasabnovato`, só no endereço publicado; a conta responde desde 25/12; falta conferir visitas no painel (#21) |
 
 ## 2. Próximo passo: publicar pelo Actions
 

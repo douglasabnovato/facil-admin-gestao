@@ -97,7 +97,7 @@
 
 **Problema e público.** Os mesmos do ciclo de 03/11: quem pensa em contratar um síndico profissional entende o serviço e pede um diagnóstico gratuito.
 
-**Hipótese e meta.** Acreditamos que explicar o serviço e pedir só 4 dados fará ao menos 1 em cada 20 visitantes vindos de indicação pedir o diagnóstico. Saberemos quando o GoatCounter mostrar, em 4 semanas, a razão entre eventos `pedido-diagnostico` e visitas. Medir depende da conta do responsável (#21).
+**Hipótese e meta.** Acreditamos que explicar o serviço e pedir só 4 dados fará ao menos 1 em cada 20 visitantes vindos de indicação pedir o diagnóstico. Saberemos quando o GoatCounter mostrar, em 4 semanas, a razão entre eventos `pedido-diagnostico` e visitas. A conta responde desde 25/12; falta conferir visitas no painel (#21).
 
 **O que a análise achou.**
 - No celular (375 px), o formulário de contato passa da tela: campos e botão vão até 445 px. O botão de envio não quebra a linha e alarga a grade. O teste de rolagem lateral passava porque `html` e `body` escondem o excesso com `overflow-x: hidden`.

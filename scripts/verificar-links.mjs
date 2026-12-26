@@ -1,8 +1,11 @@
-// Falha se o index.html, o style.css ou o readme.md apontarem para um arquivo local que não existe.
+// Falha se o index.html, o privacidade.html, o style.css ou o readme.md apontarem para um arquivo local que não existe.
 import { existsSync, readFileSync } from 'node:fs';
 
 const html = readFileSync('index.html', 'utf8');
 const refs = [...html.matchAll(/(?:href|src)=["']([^"'#?]+)/gi)].map((m) => m[1]);
+// Página de privacidade (#26)
+const privacidade = readFileSync('privacidade.html', 'utf8');
+refs.push(...[...privacidade.matchAll(/(?:href|src)=["']([^"'#?]+)/gi)].map((m) => m[1]));
 // srcset: "a.webp 480w, b.webp 900w"
 for (const m of html.matchAll(/srcset=["']([^"']+)/gi)) {
   refs.push(...m[1].split(',').map((parte) => parte.trim().split(/\s+/)[0]));

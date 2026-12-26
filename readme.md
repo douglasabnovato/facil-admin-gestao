@@ -14,18 +14,18 @@ Landing page de um síndico profissional: apresenta os serviços de gestão de c
 
 ## Telas
 
-Capturas do site publicado em 23/11/2026, em 360 px (celular) e 1440 px (computador). O formulário aparece vazio; os depoimentos e os números da página são ilustrativos, como o próprio site avisa.
+Capturas de 26/12/2026, da versão deste README rodando no computador, em 375 px (celular) e 1440 px (computador). O formulário aparece vazio; os depoimentos e os números da página são ilustrativos, como o próprio site avisa.
 
-| | Celular (360 px) | Computador (1440 px) |
+| | Celular (375 px) | Computador (1440 px) |
 |---|---|---|
 | **Início** | <img src=".github/capturas/inicio-celular.png" width="180" alt="Início no celular: o título, o texto de apresentação e os dois botões de entrada"> | <img src=".github/capturas/inicio-computador.png" width="480" alt="Início no computador: o menu, o título, os botões e o carrossel de imagens"> |
-| **Diagnóstico** | <img src=".github/capturas/contato-celular.png" width="180" alt="Formulário de diagnóstico no celular: o título Pronto para elevar o nível do seu condomínio e os campos nome, e-mail e telefone"> | <img src=".github/capturas/contato-computador.png" width="480" alt="Formulário de diagnóstico no computador: os campos nome, e-mail, telefone e condomínio, e o aviso da LGPD"> |
+| **Diagnóstico** | <img src=".github/capturas/contato-celular.png" width="180" alt="Formulário de diagnóstico no celular: o título Pronto para elevar o nível do seu condomínio e os campos nome, e-mail e telefone"> | <img src=".github/capturas/contato-computador.png" width="480" alt="Formulário de diagnóstico no computador: os campos nome, e-mail, telefone e condomínio"> |
 
-Capturas do site publicado em 07/12/2026: o topo a 1280 px, o menu aberto a 375 px e o formulário enviado vazio a 375 px, com o erro de cada campo. O formulário está vazio, sem nenhum dado.
+Capturas de 26/12/2026, da versão deste README rodando no computador: o topo a 1280 px, o menu aberto a 375 px e o formulário enviado vazio a 375 px, com o erro de cada campo. O formulário está vazio, sem nenhum dado.
 
 | Topo (1280 px) | Menu aberto (375 px) | Erros por campo (375 px) |
 |---|---|---|
-| <img src="docs/imagens/topo-1280.jpg" width="480" alt="Topo no computador: o menu com 4 links e o botão Contratar Gestão, o título O Futuro da Gestão Condominial com Rigor de Engenharia, os botões Solicitar Diagnóstico Gratuito e Conhecer Ecossistema, e o carrossel com a foto da logística de encomendas"> | <img src="docs/imagens/menu-375.jpg" width="180" alt="Menu aberto no celular: os links Ecossistema e Soluções, Síndico Profissional, Depoimentos e Como Contratar, e o botão Contratar Gestão"> | <img src="docs/imagens/erros-375.jpg" width="180" alt="Formulário enviado vazio no celular: os 4 campos com borda vermelha e as mensagens Informe seu nome completo, Informe um e-mail válido, Informe o telefone com DDD e Conte em poucas palavras o número de unidades e o principal desafio"> |
+| <img src="docs/imagens/topo-1280.jpg" width="480" alt="Topo no computador: o menu com 4 links e o botão Contratar Gestão, o título O Futuro da Gestão Condominial com Rigor de Engenharia, os botões Solicitar Diagnóstico Gratuito e Conhecer Ecossistema, e o carrossel com a foto da logística de encomendas"> | <img src="docs/imagens/menu-375.jpg" width="180" alt="Menu aberto no celular: os links Ecossistema e Soluções, Síndico Profissional, Depoimentos e Como Contratar, e o botão Contratar Gestão"> | <img src="docs/imagens/erros-375.jpg" width="180" alt="Formulário enviado vazio no celular: os 4 campos com erro, o primeiro com o foco em azul, e as mensagens Informe seu nome completo, Informe um e-mail válido, Informe o telefone com DDD e Conte em poucas palavras o número de unidades e o principal desafio"> |
 
 > **Estado em 07/12/2026** (`main` de 25/11/2026, PR #57): página estática no GitHub Pages, Vitrine (N2), 10 de 12 critérios atendidos. O envio usa o Formspree, simulado nos testes; o envio real não foi testado (#22). Veja [Estado e próximos passos](#estado-e-próximos-passos-main-de-25112026) e [docs/MVP.md](docs/MVP.md).
 
@@ -79,7 +79,7 @@ As telas atuais do formulário estão em [Telas](#telas). Os estados do envio (e
 
 Página publicada (HTTP 200 em 07/12/2026): https://douglasabnovato.github.io/facil-admin-gestao/
 
-**Estado em 07/12/2026:** Vitrine (N2), 10 de 12 critérios atendidos; **Finalizado: sim**. A `main` está no merge do PR #57 (`5204e00`, 25/11/2026), com o CI (`fluxo` e `links`) e o Pages verdes. Os dois parciais dependem do responsável: a conta do GoatCounter (#21) e o prazo de guarda e o contato da página de privacidade (#26), que seguram o critério 9. Os alertas do Dependabot estão ligados e mostram 0 abertos em 07/12/2026, com `npm audit --omit=dev` sem vulnerabilidades no CI. A `main` exige os jobs `fluxo` e `links` verdes. Detalhes em [docs/MVP.md](docs/MVP.md).
+**Estado em 07/12/2026:** Vitrine (N2), 10 de 12 critérios atendidos; **Finalizado: sim**. A `main` está no merge do PR #57 (`5204e00`, 25/11/2026), com o CI (`fluxo` e `links`) e o Pages verdes. Os dois parciais dependem do responsável: as visitas no painel do GoatCounter (#21), cuja conta responde desde 25/12, e o prazo de guarda e o contato da página de privacidade (#26), que seguram o critério 9. Os alertas do Dependabot estão ligados e mostram 0 abertos em 07/12/2026, com `npm audit --omit=dev` sem vulnerabilidades no CI. A `main` exige os jobs `fluxo` e `links` verdes. Detalhes em [docs/MVP.md](docs/MVP.md).
 
 ### O que foi feito
 
@@ -101,7 +101,7 @@ Página publicada (HTTP 200 em 07/12/2026): https://douglasabnovato.github.io/fa
 
 Com o responsável:
 
-- Criar a conta do GoatCounter com o código `douglasabnovato` ([#21](https://github.com/douglasabnovato/facil-admin-gestao/issues/21)).
+- Conferir as visitas no painel do GoatCounter; a conta responde desde 25/12 ([#21](https://github.com/douglasabnovato/facil-admin-gestao/issues/21)).
 - Fechar a issue dos alertas do Dependabot, já ligados e sem alerta aberto em 07/12/2026 ([#36](https://github.com/douglasabnovato/facil-admin-gestao/issues/36)).
 - Fechar a issue do Pages pelo Actions: a fonte do Pages já é o workflow (`gh api repos/douglasabnovato/facil-admin-gestao/pages` → `build_type: workflow`, 07/12/2026), e o workflow `Pages` publicou a `main` de 25/11 (run 45675343322) ([#37](https://github.com/douglasabnovato/facil-admin-gestao/issues/37)).
 - Lançar a v0.1.0 ([#55](https://github.com/douglasabnovato/facil-admin-gestao/issues/55)).
@@ -113,7 +113,7 @@ Com o responsável:
 Com o agente:
 
 - O menu aberto e o formulário com os erros por campo no README ([#50](https://github.com/douglasabnovato/facil-admin-gestao/issues/50)): feito na sprint `developer/sprint-2026-12-10` (PR #59, 07/12/2026); a issue fecha quando a sprint entrar na `main`.
-- Página de privacidade, à espera do prazo de guarda e do canal de contato, que são do responsável ([#26](https://github.com/douglasabnovato/facil-admin-gestao/issues/26)).
+- Prazo de guarda e canal de contato na `privacidade.html`, que são do responsável; a página já existe e diz que os dois estão em definição ([#26](https://github.com/douglasabnovato/facil-admin-gestao/issues/26)).
 
 O sistema de gestão (dashboard, API) fica na `facil-admin-plataforma`.
 
