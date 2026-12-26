@@ -35,8 +35,8 @@ const semRolagemLateral = async (page, onde) => {
 };
 
 // Mesma regra de acessibilidade.spec.mjs: violações e contraste sem medida reprovam.
-const auditar = async (page) => {
-  const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
+const auditar = async (page, dentro = 'html') => {
+  const { violations, incomplete } = await new AxeBuilder({ page }).include(dentro).analyze();
   const resumo = (lista) => lista.flatMap((r) => r.nodes.map((n) => `${r.id}: ${n.target.join(' ')}`));
   expect(resumo(violations), 'violações do axe').toEqual([]);
   expect(resumo(incomplete.filter((r) => r.id === 'color-contrast')), 'contraste que o axe não conseguiu medir').toEqual([]);
@@ -65,7 +65,8 @@ test('320 px: o menu aberto aparece, sem rolagem lateral e sem violações do ax
   expect(await links.count(), 'links no menu').toBeGreaterThan(0);
   await expect(links.first()).toBeVisible();
   await semRolagemLateral(page, 'com o menu aberto');
-  await auditar(page);
+  // O que está atrás do menu fica inerte: aqui, o axe confere o cabeçalho; a página inteira é conferida com ele fechado.
+  await auditar(page, 'header');
 });
 
 test('320 px: axe sem violações na página inteira', async ({ page }) => {

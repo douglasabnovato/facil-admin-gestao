@@ -5,8 +5,8 @@ import { expect, test } from '@playwright/test';
 const SEM_TRANSICAO = '*, *::before, *::after { transition: none !important; animation: none !important; }';
 
 // O app não tem tema escuro próprio (o CSS não tem prefers-color-scheme): só o claro é testado.
-const auditar = async (page) => {
-  const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
+const auditar = async (page, dentro = 'html') => {
+  const { violations, incomplete } = await new AxeBuilder({ page }).include(dentro).analyze();
   const resumo = (lista) => lista.flatMap((r) => r.nodes.map((n) => `${r.id}: ${n.target.join(' ')}`));
   // Sem cor de fundo medível (gradiente, fundo translúcido, elemento sobreposto), o axe devolve
   // "incomplete" e não reprova: aqui isso também reprova, para nenhum texto ficar sem medida.
@@ -39,7 +39,8 @@ test('axe no celular com o menu aberto', async ({ page }) => {
   await page.addStyleTag({ content: SEM_TRANSICAO });
   await page.locator('.hamburger-menu').click();
   await expect(page.locator('.hamburger-menu')).toHaveAttribute('aria-expanded', 'true');
-  await auditar(page);
+  // O que está atrás do menu fica inerte: aqui, o axe confere o cabeçalho; a página inteira é conferida com ele fechado.
+  await auditar(page, 'header');
 });
 
 test('axe no formulário com os erros na tela', async ({ page }) => {

@@ -25,6 +25,7 @@
 
 ## Histórico
 
+- 26/12/2026: segue 10 de 12. Nada que recebe o foco ou o `#` do endereço fica atrás do cabeçalho; no celular, o menu aberto recebe o foco, segura o que está atrás e fecha com Esc ou um toque fora dele. São 8 testes novos: 45 passaram na máquina local.
 - 07/12/2026: segue 10 de 12. README e MVP.md com o estado da `main` de 25/11/2026 (#49): os PRs #48 (19/11) e #57 (25/11) estão na `main`; o CI tem 27 testes (eram 23); a fonte do Pages já é o workflow (#37).
 - 18/11/2026: segue 10 de 12. Critério 7 medido de novo no ar, no build `665dd8f` (mediana 1,51 s, #38). Playwright 1.65.1 (#40) e testes também contra `_site`, o pacote do Pages (#39), no PR #47.
 - 16/11/2026, 13h10: 11 → 10 de 12. O critério 9 volta a "Parcial": o formulário coleta dados pessoais sem página de privacidade com prazo e contato (#26, do responsável).
